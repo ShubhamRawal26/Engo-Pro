@@ -70,7 +70,7 @@ fun OrangeGradientButton(
         )
     } else {
         Brush.horizontalGradient(
-            colors = listOf(Color(0xFF333333), Color(0xFF222222))
+            colors = listOf(Color(0xFFE5E7EB), Color(0xFFF3F4F6))
         )
     }
 
@@ -85,7 +85,7 @@ fun OrangeGradientButton(
     ) {
         Text(
             text = text,
-            color = if (enabled) TextPrimary else Color.Gray,
+            color = if (enabled) Color.White else Color.Gray,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             letterSpacing = 1.sp

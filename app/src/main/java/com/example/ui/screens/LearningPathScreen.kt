@@ -21,8 +21,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,9 +58,13 @@ import com.example.ui.components.GlassCard
 import com.example.ui.theme.AccentOrange
 import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
+import com.example.ui.theme.CardGlassBorder
 import com.example.ui.theme.Gold
 import com.example.ui.theme.LockedGrey
+import com.example.ui.theme.LockedText
+import com.example.ui.theme.PrimaryBackground
 import com.example.ui.theme.SuccessGreen
+import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 @Composable
@@ -68,7 +80,7 @@ fun LearningPathScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .verticalScroll(scrollState)
             .testTag("learning_path_root")
     ) {
@@ -76,7 +88,7 @@ fun LearningPathScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF141414))
+                .background(CardGlass)
                 .padding(20.dp)
         ) {
             Row(
@@ -95,7 +107,7 @@ fun LearningPathScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = "Your Learning Path",
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -103,17 +115,25 @@ fun LearningPathScreen(
 
                 // Total completed status bubble
                 val completedCount = safeProfile.completedNodeIds.split(",").filter { it.isNotEmpty() }.size
-                Box(
+                Row(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0x33FFC107))
+                        .background(Gold.copy(alpha = 0.15f))
                         .border(1.dp, Gold, RoundedCornerShape(12.dp))
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = "Completed",
+                        tint = Gold,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(
-                        text = "⭐️ $completedCount Nodes Done",
+                        text = "$completedCount Done",
                         color = Gold,
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -169,10 +189,10 @@ fun SectionBlock(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
                 .clip(RoundedCornerShape(20.dp))
-                .background(if (isUnlocked) Color(0x0EFFFFFF) else Color(0x04FFFFFF))
+                .background(if (isUnlocked) CardGlass else Color(0x0A000000))
                 .border(
                     1.dp,
-                    if (isUnlocked) themeColor.copy(alpha = 0.3f) else Color(0x11FFFFFF),
+                    if (isUnlocked) themeColor.copy(alpha = 0.3f) else Color(0x1A000000),
                     RoundedCornerShape(20.dp)
                 )
                 .padding(16.dp)
@@ -191,7 +211,7 @@ fun SectionBlock(
                 ) {
                     Text(
                         text = "${section.index + 1}",
-                        color = if (isUnlocked) Color.Black else Color.Gray,
+                        color = if (isUnlocked) Color.White else Color.Gray,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp
                     )
@@ -202,14 +222,14 @@ fun SectionBlock(
                 Column {
                     Text(
                         text = section.title.uppercase(),
-                        color = if (isUnlocked) Color.White else Color.Gray,
+                        color = if (isUnlocked) TextPrimary else Color.Gray,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         letterSpacing = 1.sp
                     )
                     Text(
                         text = section.description,
-                        color = if (isUnlocked) TextSecondary else Color.DarkGray,
+                        color = if (isUnlocked) TextSecondary else LockedText,
                         fontSize = 12.sp
                     )
                 }
@@ -227,7 +247,7 @@ fun SectionBlock(
                 .drawBehind {
                     // Draw a dashed path connecting nodes vertically
                     val pathEffect = PathEffect.dashPathEffect(floatArrayOf(15f, 15f), 0f)
-                    val lineColor = if (isUnlocked) themeColor.copy(alpha = 0.4f) else Color(0x11FFFFFF)
+                    val lineColor = if (isUnlocked) themeColor.copy(alpha = 0.4f) else Color(0x1A000000)
 
                     // Draw connecting lines between consecutive nodes
                     for (i in 0 until nodeCount - 1) {
@@ -313,12 +333,12 @@ fun PathNodeItem(
                     } else if (isUnlocked) {
                         Brush.radialGradient(listOf(themeColor, themeColor.copy(alpha = 0.6f)))
                     } else {
-                        Brush.radialGradient(listOf(Color(0xFF222222), Color(0xFF111111)))
+                        Brush.radialGradient(listOf(Color(0xFFE5E7EB), Color(0xFFD1D5DB)))
                     }
                 )
                 .border(
                     if (isCompleted || isUnlocked) 3.dp else 1.dp,
-                    if (isCompleted) Gold else if (isUnlocked) Color.White else Color(0xFF444444),
+                    if (isCompleted) Gold else if (isUnlocked) Color.White else Color(0xFFBDC3C7),
                     CircleShape
                 )
                 .clickable(enabled = isUnlocked, onClick = onClick),
@@ -333,24 +353,26 @@ fun PathNodeItem(
                     modifier = Modifier.size(24.dp)
                 )
             } else {
-                val emoji = when (node.nodeType) {
-                    NodeType.TREASURE -> if (isCompleted) "🎁" else "📦"
-                    NodeType.BOSS -> "💀"
-                    NodeType.CHECKPOINT -> "🏁"
-                    NodeType.REVIEW -> "🔄"
+                val icon = when (node.nodeType) {
+                    NodeType.TREASURE -> Icons.Default.Star
+                    NodeType.BOSS -> Icons.Default.Warning
+                    NodeType.CHECKPOINT -> Icons.Default.CheckCircle
+                    NodeType.REVIEW -> Icons.Default.Refresh
                     else -> when (node.iconName) {
-                        "text_fields" -> "🔤"
-                        "volume_up" -> "🔊"
-                        "palette" -> "🎨"
-                        "restaurant" -> "🍔"
-                        "groups" -> "👨‍👩‍👧"
-                        "waving_hand" -> "👋"
-                        else -> "📚"
+                        "text_fields" -> Icons.Default.Add
+                        "volume_up" -> Icons.Default.PlayArrow
+                        "palette" -> Icons.Default.Star
+                        "restaurant" -> Icons.Default.Star
+                        "groups" -> Icons.Default.Person
+                        "waving_hand" -> Icons.Default.Face
+                        else -> Icons.Default.Info
                     }
                 }
-                Text(
-                    text = emoji,
-                    fontSize = 32.sp
+                Icon(
+                    imageVector = icon,
+                    contentDescription = node.title,
+                    tint = Color.White,
+                    modifier = Modifier.size(32.dp)
                 )
             }
         }
@@ -361,17 +383,17 @@ fun PathNodeItem(
         Box(
             modifier = Modifier
                 .clip(RoundedCornerShape(8.dp))
-                .background(if (isUnlocked) Color(0xFF141414) else Color(0xFF0F0F0F))
+                .background(if (isUnlocked) CardGlass else Color(0xFFE5E7EB))
                 .border(
                     1.dp,
-                    if (isCompleted) Gold.copy(alpha = 0.5f) else if (isUnlocked) themeColor.copy(alpha = 0.5f) else Color(0x11FFFFFF),
+                    if (isCompleted) Gold.copy(alpha = 0.5f) else if (isUnlocked) themeColor.copy(alpha = 0.5f) else Color(0x1A000000),
                     RoundedCornerShape(8.dp)
                 )
                 .padding(horizontal = 10.dp, vertical = 4.dp)
         ) {
             Text(
                 text = node.title,
-                color = if (isCompleted) Gold else if (isUnlocked) Color.White else Color.Gray,
+                color = if (isCompleted) Gold else if (isUnlocked) TextPrimary else Color.Gray,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
@@ -59,6 +60,7 @@ import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
 import com.example.ui.theme.Gold
+import com.example.ui.theme.PrimaryBackground
 import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
@@ -87,7 +89,7 @@ fun PracticeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .verticalScroll(scrollState)
             .padding(16.dp)
             .testTag("practice_root")
@@ -102,7 +104,7 @@ fun PracticeScreen(
         )
         Text(
             text = "Bite-Sized Exercises",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
@@ -113,7 +115,8 @@ fun PracticeScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF141414))
+                .background(CardGlass)
+                .border(1.dp, CardGlassBorder, RoundedCornerShape(12.dp))
                 .padding(4.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
@@ -131,7 +134,7 @@ fun PracticeScreen(
                 ) {
                     Text(
                         text = title,
-                        color = if (isActive) Color.Black else Color.Gray,
+                        color = if (isActive) Color.White else TextSecondary,
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp
                     )
@@ -146,7 +149,7 @@ fun PracticeScreen(
                 // --- AI GRAMMAR COACH INTERFACE ---
                 Text(
                     text = "Elara Grammar Checker",
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -169,12 +172,12 @@ fun PracticeScreen(
                         .border(1.dp, CardGlassBorder, RoundedCornerShape(16.dp))
                         .testTag("grammar_input_field"),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF141414),
-                        unfocusedContainerColor = Color(0xFF141414),
+                        focusedContainerColor = CardGlass,
+                        unfocusedContainerColor = CardGlass,
                         focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent,
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White
+                        focusedTextColor = TextPrimary,
+                        unfocusedTextColor = TextPrimary
                     )
                 )
 
@@ -209,14 +212,19 @@ fun PracticeScreen(
                         GlassCard(modifier = Modifier.fillMaxWidth().testTag("grammar_result_card")) {
                             Column {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("🤖", fontSize = 22.sp)
+                                    Icon(
+                                        imageVector = Icons.Default.Face,
+                                        contentDescription = "AI",
+                                        tint = AccentYellow,
+                                        modifier = Modifier.size(24.dp)
+                                    )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text("AI FEEDBACK REPORT", color = AccentYellow, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Text(
                                     text = result,
-                                    color = Color.White,
+                                    color = TextPrimary,
                                     fontSize = 14.sp,
                                     fontWeight = FontWeight.Medium,
                                     lineHeight = 20.sp
@@ -224,7 +232,7 @@ fun PracticeScreen(
                                 Spacer(modifier = Modifier.height(16.dp))
                                 Text(
                                     text = "Click to Clear Analysis",
-                                    color = Color.Gray,
+                                    color = TextSecondary,
                                     fontSize = 10.sp,
                                     modifier = Modifier
                                         .align(Alignment.End)
@@ -240,7 +248,7 @@ fun PracticeScreen(
                 // --- VOCABULARY FAVORITES SCREEN ---
                 Text(
                     text = "Your Vocabulary Vault",
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -252,7 +260,7 @@ fun PracticeScreen(
                 )
 
                 if (words.isEmpty()) {
-                    Text("No words in dictionary.", color = Color.Gray)
+                    Text("No words in dictionary.", color = TextSecondary)
                 } else {
                     words.forEach { word ->
                         VocabularyCardItem(
@@ -267,7 +275,7 @@ fun PracticeScreen(
                 // --- ADD CUSTOM VOCABULARY WORD ---
                 Text(
                     text = "Add Custom Phrase",
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -295,13 +303,14 @@ fun PracticeScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Color(0xFF0F2C15))
+                            .background(Color(0xFFE8F5E9))
+                            .border(1.dp, SuccessGreen.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
                             .padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(imageVector = Icons.Default.CheckCircle, contentDescription = "Success", tint = SuccessGreen)
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Word recorded successfully!", color = Color.White, fontSize = 13.sp)
+                        Text("Word recorded successfully!", color = TextPrimary, fontSize = 13.sp)
                     }
                 }
 
@@ -350,7 +359,7 @@ fun VocabularyCardItem(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = wordObj.word,
-                        color = Color.White,
+                        color = TextPrimary,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -372,7 +381,7 @@ fun VocabularyCardItem(
 
                 Text(
                     text = "“${wordObj.exampleSentence}”",
-                    color = Color.Gray,
+                    color = TextSecondary,
                     fontSize = 11.sp,
                     modifier = Modifier.padding(top = 6.dp)
                 )
@@ -382,7 +391,7 @@ fun VocabularyCardItem(
                 Icon(
                     imageVector = Icons.Default.Star,
                     contentDescription = "Toggle Favorite",
-                    tint = if (wordObj.isFavorite) Gold else Color.DarkGray
+                    tint = if (wordObj.isFavorite) Gold else Color.LightGray
                 )
             }
         }

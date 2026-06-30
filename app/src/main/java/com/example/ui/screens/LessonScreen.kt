@@ -55,14 +55,21 @@ import com.example.data.ChallengeType
 import com.example.ui.MainViewModel
 import com.example.ui.components.GlassCard
 import com.example.ui.components.OrangeGradientButton
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Star
 import com.example.ui.theme.AccentOrange
 import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
 import com.example.ui.theme.Gold
+import com.example.ui.theme.PrimaryBackground
 import com.example.ui.theme.SecondaryBackground
 import com.example.ui.theme.SuccessGreen
+import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
+import com.example.ui.theme.LockedGrey
+import com.example.ui.theme.LockedText
+import com.example.ui.theme.ErrorRed
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -104,7 +111,7 @@ fun LessonScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .testTag("lesson_root")
     ) {
         Column(
@@ -128,7 +135,7 @@ fun LessonScreen(
                     Icon(
                         imageVector = Icons.Default.Clear,
                         contentDescription = "Exit Lesson",
-                        tint = Color.White
+                        tint = TextPrimary
                     )
                 }
 
@@ -137,7 +144,7 @@ fun LessonScreen(
                 LinearProgressIndicator(
                     progress = { progressFraction },
                     color = AccentOrange,
-                    trackColor = Color(0x1AFFFFFF),
+                    trackColor = Color(0x223A98FC),
                     modifier = Modifier
                         .weight(1f)
                         .padding(horizontal = 16.dp)
@@ -147,11 +154,16 @@ fun LessonScreen(
 
                 // Hearts
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "❤️", fontSize = 16.sp)
+                    Icon(
+                        imageVector = Icons.Default.Favorite,
+                        contentDescription = "Hearts",
+                        tint = ErrorRed,
+                        modifier = Modifier.size(16.dp)
+                    )
                     Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "${profile?.hearts ?: 5}",
-                        color = Color(0xFFFF5252),
+                        color = ErrorRed,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp
                     )
@@ -267,14 +279,14 @@ fun LessonScreen(
                                 .fillMaxWidth()
                                 .height(120.dp)
                                 .clip(RoundedCornerShape(16.dp))
-                                .background(Color(0xFF141414))
+                                .background(CardGlass)
                                 .border(1.dp, CardGlassBorder, RoundedCornerShape(16.dp))
                                 .padding(12.dp)
                         ) {
                             if (assembledSentence.isEmpty()) {
                                 Text(
                                     "Click words below to arrange here...",
-                                    color = Color.DarkGray,
+                                    color = TextSecondary,
                                     fontSize = 13.sp,
                                     modifier = Modifier.align(Alignment.Center)
                                 )
@@ -289,7 +301,7 @@ fun LessonScreen(
                                                 .clickable(enabled = !checked) { viewModel.removeWordFromSentence(word) }
                                                 .padding(horizontal = 10.dp, vertical = 6.dp)
                                         ) {
-                                            Text(word, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                            Text(word, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 }
@@ -310,7 +322,7 @@ fun LessonScreen(
                                     modifier = Modifier
                                         .padding(horizontal = 4.dp)
                                         .clip(RoundedCornerShape(12.dp))
-                                        .background(if (isUsed) Color(0xFF222222) else CardGlass)
+                                        .background(if (isUsed) LockedGrey else CardGlass)
                                         .border(
                                             1.dp,
                                             if (isUsed) Color.Transparent else CardGlassBorder,
@@ -321,7 +333,7 @@ fun LessonScreen(
                                 ) {
                                     Text(
                                         text = option,
-                                        color = if (isUsed) Color.DarkGray else Color.White,
+                                        color = if (isUsed) LockedText else TextPrimary,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Medium
                                     )
@@ -388,8 +400,8 @@ fun LessonScreen(
                                             .fillMaxWidth()
                                             .clip(RoundedCornerShape(12.dp))
                                             .background(
-                                                if (isMatched) Color(0x3300E676)
-                                                else if (isSelected) Color(0x33FF7A00)
+                                                if (isMatched) SuccessGreen.copy(alpha = 0.15f)
+                                                else if (isSelected) AccentOrange.copy(alpha = 0.15f)
                                                 else CardGlass
                                             )
                                             .border(
@@ -402,7 +414,7 @@ fun LessonScreen(
                                             .clickable(enabled = !isMatched && !checked) { viewModel.onMatchSelectLeft(key) }
                                             .padding(14.dp)
                                     ) {
-                                        Text(key, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                                        Text(key, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                                     }
                                 }
                             }
@@ -417,8 +429,8 @@ fun LessonScreen(
                                             .fillMaxWidth()
                                             .clip(RoundedCornerShape(12.dp))
                                             .background(
-                                                if (isMatched) Color(0x3300E676)
-                                                else if (isSelected) Color(0x33FF7A00)
+                                                if (isMatched) SuccessGreen.copy(alpha = 0.15f)
+                                                else if (isSelected) AccentOrange.copy(alpha = 0.15f)
                                                 else CardGlass
                                             )
                                             .border(
@@ -431,7 +443,7 @@ fun LessonScreen(
                                             .clickable(enabled = !isMatched && !checked) { viewModel.onMatchSelectRight(valStr) }
                                             .padding(14.dp)
                                     ) {
-                                        Text(valStr, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                                        Text(valStr, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                                     }
                                 }
                             }
@@ -460,7 +472,7 @@ fun LessonScreen(
                                                     bottomEnd = if (isUser) 4.dp else 16.dp
                                                 )
                                             )
-                                            .background(if (isUser) Color(0x33FF7A00) else Color(0x11FFFFFF))
+                                            .background(if (isUser) AccentOrange.copy(alpha = 0.15f) else CardGlass)
                                             .border(
                                                 1.dp,
                                                 if (isUser) AccentOrange else CardGlassBorder,
@@ -477,20 +489,20 @@ fun LessonScreen(
                                         Column {
                                             Text(
                                                 text = line.character.uppercase(),
-                                                color = if (isUser) AccentOrange else AccentYellow,
+                                                color = if (isUser) AccentOrange else TextPrimary,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold
                                             )
                                             Text(
                                                 text = line.text,
-                                                color = Color.White,
+                                                color = TextPrimary,
                                                 fontSize = 13.sp,
                                                 fontWeight = FontWeight.Medium,
                                                 modifier = Modifier.padding(top = 2.dp)
                                             )
                                             Text(
                                                 text = line.translation,
-                                                color = Color.Gray,
+                                                color = TextSecondary,
                                                 fontSize = 11.sp,
                                                 modifier = Modifier.padding(top = 2.dp)
                                             )
@@ -520,9 +532,9 @@ fun LessonScreen(
                     .fillMaxWidth()
                     .background(
                         if (checked) {
-                            if (correct) Color(0xFF0F2C15) else Color(0xFF330F13)
+                            if (correct) Color(0xFFE8F5E9) else Color(0xFFFFEBEE)
                         } else {
-                            Color(0xFF141414)
+                            CardGlass
                         }
                     )
                     .border(1.dp, CardGlassBorder, RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
@@ -534,7 +546,7 @@ fun LessonScreen(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 text = if (correct) "🎉 Excellent work! Correct!" else "⚠️ Correct answer is:",
-                                color = if (correct) SuccessGreen else Color(0xFFFF5252),
+                                color = if (correct) SuccessGreen else ErrorRed,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -543,7 +555,7 @@ fun LessonScreen(
                         if (!correct) {
                             Text(
                                 text = currentChallenge.correctAnswer,
-                                color = Color.White,
+                                color = TextPrimary,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(top = 4.dp)
@@ -555,8 +567,8 @@ fun LessonScreen(
                         Button(
                             onClick = { viewModel.nextChallenge() },
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = if (correct) SuccessGreen else Color(0xFFFF5252),
-                                contentColor = Color.Black
+                                containerColor = if (correct) SuccessGreen else ErrorRed,
+                                contentColor = Color.White
                             ),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
@@ -582,7 +594,7 @@ fun LessonScreen(
                             enabled = isInputEnabled,
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = AccentOrange,
-                                disabledContainerColor = Color(0xFF222222)
+                                disabledContainerColor = Color(0xFFE5E7EB)
                             ),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
@@ -613,7 +625,7 @@ fun LessonCompleteOverlay(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
@@ -625,20 +637,25 @@ fun LessonCompleteOverlay(
                 .clip(CircleShape)
                 .background(
                     Brush.radialGradient(
-                        colors = listOf(Gold, Color.Transparent)
+                        colors = listOf(Gold.copy(alpha = 0.3f), Color.Transparent)
                     )
                 )
                 .border(2.dp, Gold, CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Text("🏆", fontSize = 64.sp)
+            Icon(
+                imageVector = Icons.Default.Star,
+                contentDescription = "Trophy",
+                tint = Gold,
+                modifier = Modifier.size(64.dp)
+            )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
         Text(
             text = "Lesson Perfected!",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 32.sp,
             fontWeight = FontWeight.Black,
             textAlign = TextAlign.Center
@@ -660,7 +677,7 @@ fun LessonCompleteOverlay(
             GlassCard(modifier = Modifier.weight(1f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text("XP EARNED", color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("+$xp XP", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text("+$xp XP", color = TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -668,7 +685,7 @@ fun LessonCompleteOverlay(
             GlassCard(modifier = Modifier.weight(1f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text("REWARDS", color = AccentYellow, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("+$coins Coins", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text("+$coins Coins", color = TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }

@@ -10,28 +10,28 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
+import androidx.compose.ui.graphics.Color
+
+private val LightColorScheme = lightColorScheme(
     primary = AccentOrange,
-    onPrimary = TextPrimary,
+    onPrimary = Color.White,
     secondary = AccentYellow,
-    onSecondary = PrimaryBackground,
+    onSecondary = TextPrimary,
     tertiary = SuccessGreen,
     background = PrimaryBackground,
-    surface = SecondaryBackground,
+    surface = Obsidian,
     onBackground = TextPrimary,
     onSurface = TextPrimary,
     error = ErrorRed
 )
 
-private val LightColorScheme = DarkColorScheme // Always use premium dark theme for FluentX as requested!
-
 @Composable
 fun MyApplicationTheme(
-    darkTheme: Boolean = true, // Force dark theme for the luxurious aesthetic
-    dynamicColor: Boolean = false, // Disable dynamic colors to preserve FluentX's signature orange/yellow luxury look
+    darkTheme: Boolean = false, // Default to light theme for crisp white & blue look
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme = DarkColorScheme
+    val colorScheme = LightColorScheme
 
     MaterialTheme(
         colorScheme = colorScheme,

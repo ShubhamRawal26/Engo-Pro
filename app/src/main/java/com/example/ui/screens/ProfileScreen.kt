@@ -18,7 +18,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -40,8 +44,12 @@ import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
 import com.example.ui.theme.Gold
+import com.example.ui.theme.LockedGrey
+import com.example.ui.theme.LockedText
+import com.example.ui.theme.PrimaryBackground
 import com.example.ui.theme.SecondaryBackground
 import com.example.ui.theme.SuccessGreen
+import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 @Composable
@@ -56,7 +64,7 @@ fun ProfileScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .verticalScroll(scrollState)
             .padding(16.dp)
             .testTag("profile_root")
@@ -78,7 +86,7 @@ fun ProfileScreen(
                             colors = listOf(AccentOrange, AccentYellow)
                         )
                     )
-                    .border(2.dp, Color.White, CircleShape),
+                    .border(2.dp, CardGlass, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -94,7 +102,7 @@ fun ProfileScreen(
             Column {
                 Text(
                     text = safeProfile.username,
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -106,7 +114,7 @@ fun ProfileScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(Color(0xFF141414))
+                            .background(CardGlass)
                             .border(1.dp, CardGlassBorder, RoundedCornerShape(6.dp))
                             .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
@@ -121,7 +129,7 @@ fun ProfileScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
-                            .background(Color(0xFF141414))
+                            .background(CardGlass)
                             .border(1.dp, CardGlassBorder, RoundedCornerShape(6.dp))
                             .padding(horizontal = 8.dp, vertical = 2.dp)
                     ) {
@@ -141,7 +149,7 @@ fun ProfileScreen(
         // --- STATS GRID CODES ---
         Text(
             text = "Accomplishment Metrics",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -155,7 +163,7 @@ fun ProfileScreen(
             GlassCard(modifier = Modifier.weight(1f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text("⚡ TOTAL XP", color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("${safeProfile.xp} XP", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("${safeProfile.xp} XP", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -163,7 +171,7 @@ fun ProfileScreen(
             GlassCard(modifier = Modifier.weight(1f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text("🔥 ACTIVE STREAK", color = AccentYellow, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("${safeProfile.streak} Days", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("${safeProfile.streak} Days", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -177,8 +185,8 @@ fun ProfileScreen(
             // Words learned
             GlassCard(modifier = Modifier.weight(1f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                    Text("📖 WORDS VAULT", color = Color(0xFF00E5FF), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("${safeProfile.totalWordsLearned}", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("📖 WORDS VAULT", color = AccentOrange, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text("${safeProfile.totalWordsLearned}", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -186,7 +194,7 @@ fun ProfileScreen(
             GlassCard(modifier = Modifier.weight(1f)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                     Text("🎯 SECTIONS UNLOCKED", color = SuccessGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                    Text("${safeProfile.unlockedSectionIndex + 1} / 10", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("${safeProfile.unlockedSectionIndex + 1} / 10", color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -196,7 +204,7 @@ fun ProfileScreen(
         // --- CALENDAR STREAK HEATMAP GRID ---
         Text(
             text = "Streak Activity Heatmap",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -206,7 +214,7 @@ fun ProfileScreen(
             Column {
                 Text(
                     text = "STREAK CONSISTENCY OVER THE LAST 35 DAYS",
-                    color = Color.Gray,
+                    color = TextSecondary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
@@ -245,7 +253,7 @@ fun ProfileScreen(
                                             if (isDayActive) {
                                                 Brush.horizontalGradient(listOf(AccentOrange, AccentYellow))
                                             } else {
-                                                Brush.linearGradient(listOf(Color(0xFF222222), Color(0xFF222222)))
+                                                Brush.linearGradient(listOf(LockedGrey, LockedGrey))
                                             }
                                         )
                                         .border(
@@ -266,13 +274,13 @@ fun ProfileScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Less", color = Color.Gray, fontSize = 11.sp)
+                    Text("Less", color = TextSecondary, fontSize = 11.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Box(modifier = Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF222222)))
+                        Box(modifier = Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(LockedGrey))
                         Box(modifier = Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(AccentOrange.copy(alpha = 0.4f)))
                         Box(modifier = Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(AccentOrange))
                     }
-                    Text("More Active", color = Color.Gray, fontSize = 11.sp)
+                    Text("More Active", color = TextSecondary, fontSize = 11.sp)
                 }
             }
         }
@@ -282,7 +290,7 @@ fun ProfileScreen(
         // --- UNLOCKED ACHIEVEMENT BADGES ---
         Text(
             text = "Achievements Wall",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -290,21 +298,28 @@ fun ProfileScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val achievements = listOf(
-                BadgeItem("🔥 First Ignite", "Maintain a 3-day streak.", true, "🏆"),
-                BadgeItem("📖 Vocab Explorer", "Learn 10 essential terms.", true, "🎓"),
-                BadgeItem("⚡ Speed Runner", "Earn 100 XP points.", true, "🚀"),
-                BadgeItem("👑 Diamond Challenger", "Get promoted to Diamond league.", false, "💎")
+                BadgeItem("First Ignite", "Maintain a 3-day streak.", true, "🏆"),
+                BadgeItem("Vocab Explorer", "Learn 10 essential terms.", true, "🎓"),
+                BadgeItem("Speed Runner", "Earn 100 XP points.", true, "🚀"),
+                BadgeItem("Diamond Challenger", "Get promoted to Diamond league.", false, "💎")
             )
 
             achievements.forEach { badge ->
+                val badgeIcon = when (badge.emoji) {
+                    "🏆" -> Icons.Default.Star
+                    "🎓" -> Icons.Default.Face
+                    "🚀" -> Icons.Default.PlayArrow
+                    else -> Icons.Default.Info
+                }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(16.dp))
-                        .background(if (badge.unlocked) Color(0x0EFFFFFF) else Color(0x04FFFFFF))
+                        .background(if (badge.unlocked) CardGlass else Color.Transparent)
                         .border(
                             1.dp,
-                            if (badge.unlocked) AccentOrange.copy(alpha = 0.4f) else Color(0x11FFFFFF),
+                            if (badge.unlocked) CardGlassBorder else Color.LightGray.copy(alpha = 0.3f),
                             RoundedCornerShape(16.dp)
                         )
                         .padding(14.dp),
@@ -314,10 +329,15 @@ fun ProfileScreen(
                         modifier = Modifier
                             .size(46.dp)
                             .clip(CircleShape)
-                            .background(if (badge.unlocked) Color(0x1AFF7A00) else Color(0xFF222222)),
+                            .background(if (badge.unlocked) AccentOrange.copy(alpha = 0.15f) else LockedGrey),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(text = badge.emoji, fontSize = 22.sp)
+                        Icon(
+                            imageVector = badgeIcon,
+                            contentDescription = badge.title,
+                            tint = if (badge.unlocked) AccentOrange else LockedText,
+                            modifier = Modifier.size(22.dp)
+                        )
                     }
 
                     Spacer(modifier = Modifier.width(16.dp))
@@ -325,13 +345,13 @@ fun ProfileScreen(
                     Column {
                         Text(
                             text = badge.title,
-                            color = if (badge.unlocked) Color.White else Color.Gray,
+                            color = if (badge.unlocked) TextPrimary else Color.Gray,
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp
                         )
                         Text(
                             text = badge.desc,
-                            color = if (badge.unlocked) TextSecondary else Color.DarkGray,
+                            color = if (badge.unlocked) TextSecondary else LockedText,
                             fontSize = 12.sp
                         )
                     }

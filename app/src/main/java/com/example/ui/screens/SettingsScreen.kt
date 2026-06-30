@@ -48,6 +48,10 @@ import com.example.ui.theme.AccentOrange
 import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
+import com.example.ui.theme.ErrorRed
+import com.example.ui.theme.LockedGrey
+import com.example.ui.theme.PrimaryBackground
+import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
@@ -70,7 +74,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .verticalScroll(scrollState)
             .padding(16.dp)
             .testTag("settings_root")
@@ -85,7 +89,7 @@ fun SettingsScreen(
         )
         Text(
             text = "FluentX Settings",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
@@ -94,7 +98,7 @@ fun SettingsScreen(
         // --- AUDIO & HAPTIC PREFERENCES ---
         Text(
             text = "Audio & Interaction",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -109,8 +113,8 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("Sound Effects", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                        Text("Correct/Incorrect audio cues", color = Color.Gray, fontSize = 11.sp)
+                        Text("Sound Effects", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text("Correct/Incorrect audio cues", color = TextSecondary, fontSize = 11.sp)
                     }
                     Switch(
                         checked = soundsEnabled,
@@ -129,8 +133,8 @@ fun SettingsScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text("Haptic Vibration", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                        Text("Tactile response on click", color = Color.Gray, fontSize = 11.sp)
+                        Text("Haptic Vibration", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text("Tactile response on click", color = TextSecondary, fontSize = 11.sp)
                     }
                     Switch(
                         checked = hapticEnabled,
@@ -149,7 +153,7 @@ fun SettingsScreen(
         // --- ACCESSIBILITY & SPEED CODES ---
         Text(
             text = "Speech & Accessibility",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -159,14 +163,14 @@ fun SettingsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 // Speech Speed Selector
                 Column {
-                    Text("AI Tutor Speed", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text("Controls spoken sentence pacing", color = Color.Gray, fontSize = 11.sp, modifier = Modifier.padding(bottom = 8.dp))
+                    Text("AI Tutor Speed", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("Controls spoken sentence pacing", color = TextSecondary, fontSize = 11.sp, modifier = Modifier.padding(bottom = 8.dp))
 
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF222222))
+                            .background(LockedGrey)
                             .padding(2.dp)
                     ) {
                         listOf("Slow", "Normal", "Fast").forEach { speed ->
@@ -182,7 +186,7 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = speed,
-                                    color = if (isSelected) Color.Black else Color.LightGray,
+                                    color = if (isSelected) Color.White else TextSecondary,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp
                                 )
@@ -193,14 +197,14 @@ fun SettingsScreen(
 
                 // Text Size Selector
                 Column {
-                    Text("Interface Font Size", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text("Scales application reading layout", color = Color.Gray, fontSize = 11.sp, modifier = Modifier.padding(bottom = 8.dp))
+                    Text("Interface Font Size", color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("Scales application reading layout", color = TextSecondary, fontSize = 11.sp, modifier = Modifier.padding(bottom = 8.dp))
 
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF222222))
+                            .background(LockedGrey)
                             .padding(2.dp)
                     ) {
                         listOf("Small", "Medium", "Large").forEach { size ->
@@ -216,7 +220,7 @@ fun SettingsScreen(
                             ) {
                                 Text(
                                     text = size,
-                                    color = if (isSelected) Color.Black else Color.LightGray,
+                                    color = if (isSelected) Color.White else TextSecondary,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 12.sp
                                 )
@@ -232,7 +236,7 @@ fun SettingsScreen(
         // --- SUBMIT FEEDBACK REPORT PANEL ---
         Text(
             text = "Anonymous Feedback",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -242,7 +246,7 @@ fun SettingsScreen(
             Column {
                 Text(
                     text = "TELL US HOW TO IMPROVE FLUENTX",
-                    color = Color.Gray,
+                    color = TextSecondary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = 1.sp
@@ -259,19 +263,19 @@ fun SettingsScreen(
                         .height(80.dp)
                         .clip(RoundedCornerShape(12.dp)),
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0xFF222222),
-                        unfocusedContainerColor = Color(0xFF222222),
+                        focusedContainerColor = CardGlass,
+                        unfocusedContainerColor = CardGlass,
                         focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent,
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White
+                        focusedTextColor = TextPrimary,
+                        unfocusedTextColor = TextPrimary
                     )
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 if (feedbackSubmitted) {
-                    Text("Thank you! Feedback received safely.", color = Color(0xFF00E676), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Text("Thank you! Feedback received safely.", color = SuccessGreen, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 } else {
                     OrangeGradientButton(
                         onClick = {
@@ -291,7 +295,7 @@ fun SettingsScreen(
         Button(
             onClick = onLogout,
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFFFF5252)
+                containerColor = ErrorRed
             ),
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier

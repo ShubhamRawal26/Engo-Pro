@@ -22,8 +22,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Face
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
@@ -51,9 +54,12 @@ import com.example.ui.components.GlassCard
 import com.example.ui.components.OrangeGradientButton
 import com.example.ui.theme.AccentOrange
 import com.example.ui.theme.AccentYellow
+import com.example.ui.theme.BlueAccent
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
+import com.example.ui.theme.ErrorRed
 import com.example.ui.theme.Gold
+import com.example.ui.theme.PrimaryBackground
 import com.example.ui.theme.SecondaryBackground
 import com.example.ui.theme.SuccessGreen
 import com.example.ui.theme.TextPrimary
@@ -74,7 +80,7 @@ fun DashboardScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .verticalScroll(scrollState)
             .padding(16.dp)
             .testTag("dashboard_root")
@@ -91,16 +97,18 @@ fun DashboardScreen(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0x1AFF7A00))
-                    .border(1.dp, Color(0x33FF7A00), RoundedCornerShape(12.dp))
+                    .background(AccentOrange.copy(alpha = 0.15f))
+                    .border(1.dp, AccentOrange.copy(alpha = 0.3f), RoundedCornerShape(12.dp))
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "🔥",
-                    fontSize = 18.sp,
-                    modifier = Modifier.padding(end = 4.dp)
+                Icon(
+                    imageVector = Icons.Default.Favorite,
+                    contentDescription = "Streak",
+                    tint = AccentOrange,
+                    modifier = Modifier.size(16.dp)
                 )
+                Spacer(modifier = Modifier.width(4.dp))
                 Text(
                     text = "${safeProfile.streak} Days",
                     color = AccentOrange,
@@ -116,8 +124,13 @@ fun DashboardScreen(
             ) {
                 // Coins
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "🪙", fontSize = 16.sp)
-                    Spacer(modifier = Modifier.width(3.dp))
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = "Coins",
+                        tint = Gold,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "${safeProfile.coins}",
                         color = Gold,
@@ -128,11 +141,16 @@ fun DashboardScreen(
 
                 // Diamonds
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(text = "💎", fontSize = 16.sp)
-                    Spacer(modifier = Modifier.width(3.dp))
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = "Diamonds",
+                        tint = BlueAccent,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "${safeProfile.diamonds}",
-                        color = Color(0xFF00E5FF),
+                        color = BlueAccent,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp
                     )
@@ -147,11 +165,16 @@ fun DashboardScreen(
                         }
                     }
                 ) {
-                    Text(text = "❤️", fontSize = 16.sp)
-                    Spacer(modifier = Modifier.width(3.dp))
+                    Icon(
+                        imageVector = Icons.Default.Favorite,
+                        contentDescription = "Hearts",
+                        tint = ErrorRed,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(
                         text = "${safeProfile.hearts}/5",
-                        color = Color(0xFFFF5252),
+                        color = ErrorRed,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp
                     )
@@ -174,7 +197,7 @@ fun DashboardScreen(
         // --- MOTIVATIONAL GREETING & QUOTE ---
         Text(
             text = "Welcome, ${safeProfile.username}!",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 26.sp,
             fontWeight = FontWeight.Black,
             letterSpacing = (-0.5).sp
@@ -215,7 +238,7 @@ fun DashboardScreen(
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = todayNode.title,
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -291,13 +314,13 @@ fun DashboardScreen(
                             progress = { (safeProfile.xp % 50) / 50f },
                             color = AccentOrange,
                             strokeWidth = 6.dp,
-                            trackColor = Color(0x1AFFFFFF),
+                            trackColor = Color(0x223A98FC),
                             modifier = Modifier.size(80.dp)
                         )
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
                                 text = "${safeProfile.xp % 50}",
-                                color = Color.White,
+                                color = TextPrimary,
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold
                             )
@@ -337,13 +360,18 @@ fun DashboardScreen(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // Big glowing crown icon / graphic
-                    Text(text = "👑", fontSize = 42.sp)
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = "League",
+                        tint = Gold,
+                        modifier = Modifier.size(48.dp)
+                    )
 
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
                         text = "Diamond League",
-                        color = AccentYellow,
+                        color = AccentOrange,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -363,7 +391,7 @@ fun DashboardScreen(
         // --- SKILLS SCORE ANALYSIS PROFILES ---
         Text(
             text = "Skills Accuracy Breakdown",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(vertical = 8.dp)
@@ -372,13 +400,13 @@ fun DashboardScreen(
         GlassCard(modifier = Modifier.fillMaxWidth()) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 val skills = listOf(
-                    Triple("Vocabulary Mastery", 0.85f, "🪙"),
-                    Triple("Grammar Accuracy", 0.72f, "✍️"),
-                    Triple("Pronunciation Score", 0.90f, "🗣️"),
-                    Triple("Listening & Accent", 0.78f, "🎧")
+                    Triple("Vocabulary Mastery", 0.85f, Icons.Default.List),
+                    Triple("Grammar Accuracy", 0.72f, Icons.Default.CheckCircle),
+                    Triple("Pronunciation Score", 0.90f, Icons.Default.Face),
+                    Triple("Listening & Accent", 0.78f, Icons.Default.Info)
                 )
 
-                skills.forEach { (skillName, progress, emoji) ->
+                skills.forEach { (skillName, progress, icon) ->
                     Column {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -386,8 +414,13 @@ fun DashboardScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(emoji, modifier = Modifier.padding(end = 6.dp))
-                                Text(skillName, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                Icon(
+                                    imageVector = icon,
+                                    contentDescription = skillName,
+                                    tint = AccentOrange,
+                                    modifier = Modifier.size(16.dp).padding(end = 6.dp)
+                                )
+                                Text(skillName, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
                             Text("${(progress * 100).toInt()}%", color = AccentOrange, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         }
@@ -395,7 +428,7 @@ fun DashboardScreen(
                         LinearProgressIndicator(
                             progress = { progress },
                             color = AccentOrange,
-                            trackColor = Color(0x11FFFFFF),
+                            trackColor = Color(0x223A98FC),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(6.dp)
@@ -415,10 +448,10 @@ fun DashboardScreen(
                 .clip(RoundedCornerShape(24.dp))
                 .background(
                     Brush.linearGradient(
-                        colors = listOf(Color(0xFF311B92), Color(0xFF006064))
+                        colors = listOf(Color(0xFFD6EBFF), Color(0xFFEBF5FF))
                     )
                 )
-                .border(1.dp, Color(0x33FFFFFF), RoundedCornerShape(24.dp))
+                .border(1.dp, CardGlassBorder, RoundedCornerShape(24.dp))
                 .padding(20.dp)
                 .clickable {
                     // Start unlimited premium AI conversation
@@ -435,12 +468,12 @@ fun DashboardScreen(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(AccentYellow)
+                                .background(AccentOrange)
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
                             Text(
                                 "PRO",
-                                color = Color.Black,
+                                color = Color.White,
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Black
                             )
@@ -448,7 +481,7 @@ fun DashboardScreen(
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = "FluentX Unlimited",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -456,14 +489,16 @@ fun DashboardScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = "Unlock infinite hearts, customized mock interviews, and unrestricted speaking exercises with Elara, your AI English Coach.",
-                        color = Color(0xFFECEFF1),
+                        color = TextSecondary,
                         fontSize = 12.sp
                     )
                 }
                 Spacer(modifier = Modifier.width(16.dp))
-                Text(
-                    text = "🤖",
-                    fontSize = 36.sp
+                Icon(
+                    imageVector = Icons.Default.Face,
+                    contentDescription = "AI Coach",
+                    tint = AccentOrange,
+                    modifier = Modifier.size(36.dp)
                 )
             }
         }

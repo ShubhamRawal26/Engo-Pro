@@ -43,6 +43,8 @@ import com.example.ui.theme.Bronze
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
 import com.example.ui.theme.Gold
+import com.example.ui.theme.LockedGrey
+import com.example.ui.theme.PrimaryBackground
 import com.example.ui.theme.SecondaryBackground
 import com.example.ui.theme.Silver
 import com.example.ui.theme.TextPrimary
@@ -74,7 +76,7 @@ fun LeaderboardScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .verticalScroll(scrollState)
             .padding(16.dp)
             .testTag("leaderboard_root")
@@ -89,7 +91,7 @@ fun LeaderboardScreen(
         )
         Text(
             text = "Global Rankings",
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(top = 4.dp, bottom = 16.dp)
@@ -174,7 +176,7 @@ fun LeaderboardScreen(
                     .fillMaxWidth()
                     .padding(vertical = 6.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(if (isUser) Color(0x22FF7A00) else CardGlass)
+                    .background(if (isUser) AccentOrange.copy(alpha = 0.15f) else CardGlass)
                     .border(
                         1.dp,
                         if (isUser) AccentOrange else CardGlassBorder,
@@ -195,14 +197,14 @@ fun LeaderboardScreen(
                                     1 -> Gold
                                     2 -> Silver
                                     3 -> Bronze
-                                    else -> Color(0xFF222222)
+                                    else -> LockedGrey
                                 }
                             ),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = "$rank",
-                            color = if (rank in 1..3) Color.Black else Color.Gray,
+                            color = if (rank in 1..3) Color.White else Color.Gray,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
@@ -213,7 +215,7 @@ fun LeaderboardScreen(
                     // Player Name
                     Text(
                         text = player.username,
-                        color = if (isUser) AccentOrange else Color.White,
+                        color = if (isUser) AccentOrange else TextPrimary,
                         fontWeight = if (isUser) FontWeight.Bold else FontWeight.Medium,
                         fontSize = 15.sp
                     )
@@ -228,7 +230,7 @@ fun LeaderboardScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = "${player.xp} XP",
-                        color = if (isUser) AccentOrange else Color.White,
+                        color = if (isUser) AccentOrange else TextPrimary,
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp
                     )
@@ -257,7 +259,7 @@ fun PodiumColumn(
             modifier = Modifier
                 .size(54.dp)
                 .clip(CircleShape)
-                .background(Color(0xFF222222))
+                .background(LockedGrey)
                 .border(2.dp, color, CircleShape),
             contentAlignment = Alignment.Center
         ) {
@@ -274,7 +276,7 @@ fun PodiumColumn(
         // Username
         Text(
             text = player.username.split(" ").first(),
-            color = Color.White,
+            color = TextPrimary,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             maxLines = 1
@@ -298,7 +300,7 @@ fun PodiumColumn(
                 .clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp))
                 .background(
                     Brush.verticalGradient(
-                        colors = listOf(color.copy(alpha = 0.5f), Color(0x11FFFFFF))
+                        colors = listOf(color.copy(alpha = 0.5f), CardGlass)
                     )
                 ),
             contentAlignment = Alignment.Center

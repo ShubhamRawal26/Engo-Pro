@@ -74,8 +74,10 @@ import com.example.ui.theme.AccentOrange
 import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
+import com.example.ui.theme.Gold
 import com.example.ui.theme.MyApplicationTheme
 import com.example.ui.theme.PrimaryBackground
+import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 enum class AppNavigationState {
@@ -143,7 +145,7 @@ class MainActivity : ComponentActivity() {
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .background(Color(0xFF141414))
+                                            .background(CardGlass)
                                             .statusBarsPadding()
                                             .padding(16.dp),
                                         verticalAlignment = Alignment.CenterVertically
@@ -209,7 +211,7 @@ fun MainContainer(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color(0xFF141414))
+                        .background(CardGlass)
                         .border(1.dp, CardGlassBorder, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -242,7 +244,12 @@ fun MainContainer(
                                     .testTag("floating_quick_practice"),
                                 contentAlignment = Alignment.Center
                             ) {
-                                Text("⚡", color = Color.Black, fontSize = 24.sp, fontWeight = FontWeight.Black)
+                                Icon(
+                                    imageVector = Icons.Default.PlayArrow,
+                                    contentDescription = "Quick Start",
+                                    tint = Color.White,
+                                    modifier = Modifier.size(28.dp)
+                                )
                             }
                         } else {
                             val isActive = activeTab == tabId
@@ -263,7 +270,7 @@ fun MainContainer(
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
                                     text = label,
-                                    color = if (isActive) Color.White else Color.Gray,
+                                    color = if (isActive) AccentOrange else Color.Gray,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold
                                 )
@@ -327,7 +334,7 @@ fun MainContainer(
                                     Icon(
                                         imageVector = Icons.Default.Settings,
                                         contentDescription = "Settings",
-                                        tint = Color.White
+                                        tint = TextPrimary
                                     )
                                 }
                             }
@@ -344,15 +351,20 @@ fun MainContainer(
                         .align(Alignment.TopEnd)
                         .padding(16.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(Color(0xFF141414))
+                        .background(CardGlass)
                         .border(1.dp, CardGlassBorder, RoundedCornerShape(12.dp))
                         .clickable { activeTab = "PROFILE" }
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("👑", fontSize = 12.sp)
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = "League",
+                            tint = Gold,
+                            modifier = Modifier.size(14.dp)
+                        )
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("LEAGUE", color = AccentYellow, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                        Text("LEAGUE", color = AccentOrange, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

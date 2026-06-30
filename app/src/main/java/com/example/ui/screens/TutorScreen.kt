@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -54,6 +55,10 @@ import com.example.ui.theme.AccentOrange
 import com.example.ui.theme.AccentYellow
 import com.example.ui.theme.CardGlass
 import com.example.ui.theme.CardGlassBorder
+import com.example.ui.theme.LockedGrey
+import com.example.ui.theme.PrimaryBackground
+import com.example.ui.theme.SuccessGreen
+import com.example.ui.theme.TextPrimary
 import com.example.ui.theme.TextSecondary
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -85,7 +90,7 @@ fun TutorScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B0B))
+            .background(PrimaryBackground)
             .testTag("tutor_root")
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
@@ -93,7 +98,8 @@ fun TutorScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(Color(0xFF141414))
+                    .background(CardGlass)
+                    .border(1.dp, CardGlassBorder)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -104,10 +110,15 @@ fun TutorScreen(
                         modifier = Modifier
                             .size(40.dp)
                             .clip(CircleShape)
-                            .background(AccentOrange),
+                            .background(AccentOrange.copy(alpha = 0.15f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("🤖", fontSize = 20.sp)
+                        Icon(
+                            imageVector = Icons.Default.Face,
+                            contentDescription = "Coach Elara",
+                            tint = AccentOrange,
+                            modifier = Modifier.size(22.dp)
+                        )
                     }
 
                     Spacer(modifier = Modifier.width(12.dp))
@@ -115,7 +126,7 @@ fun TutorScreen(
                     Column {
                         Text(
                             text = "Coach Elara",
-                            color = Color.White,
+                            color = TextPrimary,
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp
                         )
@@ -124,12 +135,12 @@ fun TutorScreen(
                                 modifier = Modifier
                                     .size(8.dp)
                                     .clip(CircleShape)
-                                    .background(Color(0xFF00E676))
+                                    .background(SuccessGreen)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
                                 text = "Active • Level: " + (profile?.currentLevel ?: "Beginner"),
-                                color = Color.Gray,
+                                color = TextSecondary,
                                 fontSize = 11.sp
                             )
                         }
@@ -227,7 +238,7 @@ fun TutorScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
-                .background(Color(0xFF141414))
+                .background(CardGlass)
                 .border(1.dp, CardGlassBorder, RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
@@ -238,15 +249,15 @@ fun TutorScreen(
                 TextField(
                     value = inputMessage,
                     onValueChange = { inputMessage = it },
-                    placeholder = { Text("Ask, say, or practice roleplaying...", color = Color.Gray, fontSize = 14.sp) },
+                    placeholder = { Text("Ask, say, or practice roleplaying...", color = TextSecondary, fontSize = 14.sp) },
                     singleLine = true,
                     colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color(0x12FFFFFF),
-                        unfocusedContainerColor = Color(0x12FFFFFF),
+                        focusedContainerColor = PrimaryBackground,
+                        unfocusedContainerColor = PrimaryBackground,
                         focusedIndicatorColor = Color.Transparent,
                         unfocusedIndicatorColor = Color.Transparent,
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White
+                        focusedTextColor = TextPrimary,
+                        unfocusedTextColor = TextPrimary
                     ),
                     shape = RoundedCornerShape(24.dp),
                     modifier = Modifier
@@ -261,7 +272,7 @@ fun TutorScreen(
                         .size(46.dp)
                         .clip(CircleShape)
                         .background(
-                            if (inputMessage.isNotBlank()) AccentOrange else Color(0xFF222222)
+                            if (inputMessage.isNotBlank()) AccentOrange else LockedGrey
                         )
                         .clickable(enabled = inputMessage.isNotBlank()) {
                             viewModel.sendMessageToTutor(inputMessage)
@@ -273,7 +284,7 @@ fun TutorScreen(
                     Icon(
                         imageVector = Icons.Default.Send,
                         contentDescription = "Send",
-                        tint = if (inputMessage.isNotBlank()) Color.Black else Color.Gray,
+                        tint = if (inputMessage.isNotBlank()) Color.White else TextSecondary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -337,7 +348,7 @@ fun ChatBubbleItem(msg: ChatMessage) {
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(Color(0xFF311B92))
+                                .background(AccentOrange)
                                 .padding(horizontal = 4.dp, vertical = 1.dp)
                         ) {
                             Text(
@@ -351,7 +362,7 @@ fun ChatBubbleItem(msg: ChatMessage) {
                 }
                 Text(
                     text = msg.text,
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium,
                     lineHeight = 19.sp,
