@@ -1,0 +1,6 @@
+{
+  "name": "FluentX",
+  "description": "FluentX – Premium Duolingo-Inspired English Learning Android App",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
