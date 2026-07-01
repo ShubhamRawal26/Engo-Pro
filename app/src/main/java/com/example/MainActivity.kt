@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity() {
                 var appState by remember { mutableStateOf(AppNavigationState.ONBOARDING) }
 
                 LaunchedEffect(profile) {
-                    if (profile != null) {
+                    if (profile != null && profile?.username != "FluentX Guest") {
                         appState = AppNavigationState.MAIN
                     } else {
                         appState = AppNavigationState.ONBOARDING
@@ -162,9 +162,8 @@ class MainActivity : ComponentActivity() {
                                     SettingsScreen(
                                         viewModel = viewModel,
                                         onLogout = {
-                                            // Reset progress simulation
+                                            viewModel.resetUserProfile()
                                             appState = AppNavigationState.ONBOARDING
-                                            viewModel.onboardingName.value = ""
                                         }
                                     )
                                 }
@@ -238,7 +237,7 @@ fun MainContainer(
                                         )
                                     )
                                     .clickable {
-                                        // Instantly start Alphabet Basics Lesson (addictive gamified play)
+                                        // Instantly start Big-O Notation Lesson (addictive gamified play)
                                         onStartLesson(CourseData.sections[0].nodes[0])
                                     }
                                     .testTag("floating_quick_practice"),

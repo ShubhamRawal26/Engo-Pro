@@ -104,16 +104,18 @@ fun GlassTextField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label, color = Color.LightGray) },
-        placeholder = { Text(placeholder, color = Color.Gray) },
+        label = { Text(label) },
+        placeholder = { Text(placeholder, color = com.example.ui.theme.TextSecondary) },
         singleLine = true,
         colors = OutlinedTextFieldDefaults.colors(
+            focusedTextColor = com.example.ui.theme.TextPrimary,
+            unfocusedTextColor = com.example.ui.theme.TextPrimary,
             focusedBorderColor = AccentOrange,
             unfocusedBorderColor = CardGlassBorder,
-            focusedContainerColor = Color(0x0AFFFFFF),
-            unfocusedContainerColor = Color(0x0AFFFFFF),
+            focusedContainerColor = Color.White,
+            unfocusedContainerColor = Color.White,
             focusedLabelColor = AccentOrange,
-            unfocusedLabelColor = Color.Gray
+            unfocusedLabelColor = com.example.ui.theme.TextSecondary
         ),
         shape = RoundedCornerShape(16.dp),
         modifier = modifier.fillMaxWidth()

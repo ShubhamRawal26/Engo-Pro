@@ -743,6 +743,27 @@ fun SplashAndOnboardingScreen(
                     else -> true
                 }
 
+                if (step == 1) {
+                    androidx.compose.material3.TextButton(
+                        onClick = {
+                            viewModel.onboardingName.value = "FluentX Learner"
+                            viewModel.finishOnboarding()
+                            onOnboardingComplete()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp)
+                            .testTag("skip_onboarding_button")
+                    ) {
+                        Text(
+                            text = "Skip and Start Learning",
+                            color = AccentOrange,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp
+                        )
+                    }
+                }
+
                 OrangeGradientButton(
                     onClick = {
                         if (step == 9) {

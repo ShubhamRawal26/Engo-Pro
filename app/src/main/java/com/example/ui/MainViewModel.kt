@@ -160,6 +160,45 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun updateProfileDetails(name: String, level: String, goal: String) {
+        val currentProfile = userProfile.value ?: return
+        viewModelScope.launch {
+            repository.updateUserProfile(
+                currentProfile.copy(
+                    username = name.ifEmpty { currentProfile.username },
+                    currentLevel = level,
+                    learningGoal = goal
+                )
+            )
+        }
+    }
+
+    fun resetUserProfile() {
+        viewModelScope.launch {
+            repository.updateUserProfile(
+                UserProfile(
+                    id = 1,
+                    username = "FluentX Guest",
+                    currentLevel = "Beginner",
+                    learningGoal = "Speaking",
+                    xp = 0,
+                    coins = 100,
+                    diamonds = 15,
+                    hearts = 5,
+                    streak = 1,
+                    lastLearnTimestamp = System.currentTimeMillis(),
+                    completedNodeIds = "",
+                    unlockedSectionIndex = 0,
+                    totalWordsLearned = 0,
+                    calendarActivityJson = "[]"
+                )
+            )
+            onboardingName.value = ""
+            onboardingLevel.value = "Beginner"
+            onboardingGoal.value = "Speaking"
+        }
+    }
+
     // --- Lesson Logic ---
     fun startLesson(node: CourseNode) {
         _activeNode.value = node
@@ -456,7 +495,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             repository.insertChatMessage(
                 ChatMessage(
                     role = "model",
-                    text = "Hi! I am Elara, your FluentX English AI Coach. Type anything to start talking, ask me a grammar question, or practice roleplaying with me!"
+                    text = "Hi! I am Elara, your FluentX English Local Coach (No remote AI servers required!). Type anything to start talking, ask me a grammar question, or practice roleplaying with me!"
                 )
             )
         }

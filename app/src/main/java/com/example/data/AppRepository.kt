@@ -33,7 +33,7 @@ class AppRepository(private val db: AppDatabase) {
      * Seed initial database values if they don't exist yet
      */
     suspend fun initializeDatabase() {
-        val currentProfile = db.userDao().getUserProfile().firstOrNull()
+        val currentProfile = db.userDao().getUserProfileDirect()
         if (currentProfile == null) {
             // Seed a default profile
             db.userDao().insertUserProfile(
@@ -57,8 +57,8 @@ class AppRepository(private val db: AppDatabase) {
         }
 
         // Check if vocabulary is empty
-        val currentVocab = db.vocabularyDao().getAllVocabulary().firstOrNull()
-        if (currentVocab.isNullOrEmpty()) {
+        val vocabCount = db.vocabularyDao().getVocabularyCount()
+        if (vocabCount == 0) {
             db.vocabularyDao().insertVocabularyList(CourseData.defaultVocabulary)
         }
     }

@@ -194,7 +194,7 @@ fun LessonScreen(
                 // Primary Question Prompt
                 Text(
                     text = currentChallenge.question,
-                    color = Color.White,
+                    color = TextPrimary,
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
@@ -235,7 +235,7 @@ fun LessonScreen(
                             ) {
                                 Text(
                                     text = option,
-                                    color = Color.White,
+                                    color = if (isSelected) Color.White else TextPrimary,
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
@@ -263,7 +263,7 @@ fun LessonScreen(
                                 ) {
                                     Text(
                                         text = option,
-                                        color = if (isSelected) Color.Black else Color.White,
+                                        color = if (isSelected) Color.White else TextPrimary,
                                         fontWeight = FontWeight.Bold,
                                         fontSize = 15.sp
                                     )

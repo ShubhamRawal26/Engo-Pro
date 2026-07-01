@@ -56,85 +56,85 @@ object CourseData {
     val sections = listOf(
         CourseSection(
             index = 0,
-            title = "Section 1: Alphabet & Sounds",
-            description = "Master letters, phonetics, and basic pronunciation.",
-            colorHex = "#FF7A00",
+            title = "Section 1: Data Structures & Algorithms",
+            description = "Explain time complexity, recursion, and core data structures clearly in English.",
+            colorHex = "#7C3AED",
             nodes = listOf(
                 CourseNode(
                     id = "s1_n1",
-                    title = "Alphabet Basics",
+                    title = "Big-O Notation",
                     nodeType = NodeType.NORMAL,
                     iconName = "text_fields",
                     challenges = listOf(
                         Challenge(
                             id = "s1_n1_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "Which letter makes the short vowel sound 'ae' like in 'apple'?",
-                            options = listOf("A", "E", "I", "O"),
-                            correctAnswer = "A",
-                            phoneticHint = "/æ/"
+                            question = "When explaining time complexity, how do you describe a Binary Search's optimal Big-O?",
+                            options = listOf("Linear time O(N)", "Constant time O(1)", "Logarithmic time O(log N)", "Quadratic time O(N^2)"),
+                            correctAnswer = "Logarithmic time O(log N)",
+                            phoneticHint = "/ˌlɒɡ.əˈrɪð.mɪk/"
                         ),
                         Challenge(
                             id = "s1_n1_c2",
                             type = ChallengeType.FILL_IN_BLANK,
-                            question = "The English alphabet has ______ letters.",
-                            options = listOf("24", "26", "28", "30"),
-                            correctAnswer = "26"
+                            question = "A HashTable has an average-case search time complexity of O(______).",
+                            options = listOf("1", "N", "log N", "N^2"),
+                            correctAnswer = "1"
                         ),
                         Challenge(
                             id = "s1_n1_c3",
                             type = ChallengeType.SPEAK_AI,
-                            question = "Pronounce this letter combination: 'Ph' as in 'Phone'.",
+                            question = "Pronounce clearly: 'This algorithm runs in O(N log N) time complexity because we divide the array recursively.'",
                             prompt = "Ph makes the 'F' sound, like /f/.",
-                            correctAnswer = "phone"
+                            correctAnswer = "this algorithm runs in o n log n time complexity because we divide the array recursively"
                         )
                     )
                 ),
                 CourseNode(
                     id = "s1_n2",
-                    title = "Treasure Chest",
+                    title = "Interview Perks",
                     nodeType = NodeType.TREASURE,
                     iconName = "card_giftcard",
                     challenges = emptyList()
                 ),
                 CourseNode(
                     id = "s1_n3",
-                    title = "Phonetic Sounds",
+                    title = "Arrays & Linked Lists",
                     nodeType = NodeType.NORMAL,
                     iconName = "volume_up",
                     challenges = listOf(
                         Challenge(
                             id = "s1_n3_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "Identify the word containing the silent letter 'B'.",
-                            options = listOf("Bite", "Climb", "Cabin", "Double"),
-                            correctAnswer = "Climb"
+                            question = "Which of the following is a key advantage of a Linked List over a standard Dynamic Array?",
+                            options = listOf("Constant time random access", "Contiguous memory allocation", "O(1) insertion at the head without resizing", "Lower memory overhead per element"),
+                            correctAnswer = "O(1) insertion at the head without resizing"
                         ),
                         Challenge(
                             id = "s1_n3_c2",
                             type = ChallengeType.WORD_MATCH,
-                            question = "Match the phonetic representations with correct words:",
+                            question = "Match the data structures with their optimal use-cases:",
                             matchPairs = mapOf(
-                                "/kæt/" to "Cat",
-                                "/ʃɪp/" to "Ship",
-                                "/θɪŋ/" to "Thing",
-                                "/deɪ/" to "Day"
+                                "Queue" to "Breadth-First Search (BFS)",
+                                "Stack" to "Undo operation or DFS recursion",
+                                "BST" to "Dynamic sorted search",
+                                "Graph" to "Social network mapping"
                             )
                         )
                     )
                 ),
                 CourseNode(
                     id = "s1_n4",
-                    title = "Section 1 Checkpoint",
+                    title = "Algorithmic Checkpoint",
                     nodeType = NodeType.CHECKPOINT,
                     iconName = "flag",
                     challenges = listOf(
                         Challenge(
                             id = "s1_n4_c1",
                             type = ChallengeType.SENTENCE_BUILDER,
-                            question = "Arrange the words to say: 'Nice to meet you'",
-                            options = listOf("meet", "Nice", "to", "you"),
-                            correctAnswer = "Nice to meet you"
+                            question = "Arrange the words to explain recursion base cases:",
+                            options = listOf("recursive", "A", "function", "must", "have", "a", "base", "case", "to", "prevent", "stack", "overflow"),
+                            correctAnswer = "A recursive function must have a base case to prevent stack overflow"
                         )
                     )
                 )
@@ -142,77 +142,77 @@ object CourseData {
         ),
         CourseSection(
             index = 1,
-            title = "Section 2: Basic Words",
-            description = "Build vocabulary with greetings, numbers, colors, family, and food.",
-            colorHex = "#FF9F00",
+            title = "Section 2: Object-Oriented Programming (OOP)",
+            description = "Master how to present Inheritance, Polymorphism, Abstraction, and Encapsulation to boards.",
+            colorHex = "#8B5CF6",
             nodes = listOf(
                 CourseNode(
                     id = "s2_n1",
-                    title = "Greetings & Numbers",
+                    title = "Pillars of OOP",
                     nodeType = NodeType.NORMAL,
                     iconName = "waving_hand",
                     challenges = listOf(
                         Challenge(
                             id = "s2_n1_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "What is a polite way to greet someone in the afternoon?",
-                            options = listOf("Good morning", "Good afternoon", "Good night", "Goodbye"),
-                            correctAnswer = "Good afternoon"
+                            question = "What allows method overloading and method overriding to behave differently at compile-time vs run-time?",
+                            options = listOf("Encapsulation", "Polymorphism", "Garbage Collection", "Pointers"),
+                            correctAnswer = "Polymorphism"
                         ),
                         Challenge(
                             id = "s2_n1_c2",
                             type = ChallengeType.FILL_IN_BLANK,
-                            question = "I have ______ fingers on each hand.",
-                            options = listOf("four", "five", "six", "ten"),
-                            correctAnswer = "five"
+                            question = "Hiding direct variable access and exposing them via public getters/setters is called ______.",
+                            options = listOf("Inheritance", "Polymorphism", "Encapsulation", "Abstraction"),
+                            correctAnswer = "Encapsulation"
                         )
                     )
                 ),
                 CourseNode(
                     id = "s2_n2",
-                    title = "Colors & Food",
+                    title = "SOLID Design Principles",
                     nodeType = NodeType.NORMAL,
                     iconName = "palette",
                     challenges = listOf(
                         Challenge(
                             id = "s2_n2_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "Which fruit is typically yellow?",
-                            options = listOf("Apple", "Banana", "Cherry", "Grape"),
-                            correctAnswer = "Banana"
+                            question = "What does the 'S' stand for in SOLID design principles?",
+                            options = listOf("System design pattern", "Single Responsibility Principle", "Static code compilation", "Superclass abstraction"),
+                            correctAnswer = "Single Responsibility Principle"
                         ),
                         Challenge(
                             id = "s2_n2_c2",
                             type = ChallengeType.WORD_MATCH,
-                            question = "Match colors to nouns:",
+                            question = "Match SOLID principles with their primary goal:",
                             matchPairs = mapOf(
-                                "Red" to "Strawberry",
-                                "Green" to "Grass",
-                                "Blue" to "Sky",
-                                "Yellow" to "Lemon"
+                                "Single Responsibility" to "A class has one reason to change",
+                                "Open-Closed" to "Open for extension, closed for editing",
+                                "Liskov Substitution" to "Subtypes replaceable by base types",
+                                "Interface Segregation" to "Avoid forcing unused dependencies"
                             )
                         )
                     )
                 ),
                 CourseNode(
                     id = "s2_n3",
-                    title = "Boss Challenge: Family",
+                    title = "Boss: OOP & Design Presentation",
                     nodeType = NodeType.BOSS,
                     iconName = "groups",
                     challenges = listOf(
                         Challenge(
                             id = "s2_n3_c1",
                             type = ChallengeType.SENTENCE_BUILDER,
-                            question = "Assemble: 'This is my mother'",
-                            options = listOf("is", "my", "This", "mother"),
-                            correctAnswer = "This is my mother"
+                            question = "Assemble the architectural statement:",
+                            options = listOf("Interface", "contracts", "decouple", "implementation", "details", "from", "client", "code"),
+                            correctAnswer = "Interface contracts decouple implementation details from client code"
                         ),
                         Challenge(
                             id = "s2_n3_c2",
                             type = ChallengeType.SPEAK_AI,
-                            question = "Say: 'I love my family.'",
+                            question = "Say clearly: 'I prefer using interfaces over concrete classes to ensure better testability and loose coupling.'",
                             prompt = "Read clearly in a friendly tone",
-                            correctAnswer = "i love my family"
+                            correctAnswer = "i prefer using interfaces over concrete classes to ensure better testability and loose coupling"
                         )
                     )
                 )
@@ -220,48 +220,48 @@ object CourseData {
         ),
         CourseSection(
             index = 2,
-            title = "Section 3: Simple Sentences",
-            description = "Construct questions and answers. Speak clearly.",
-            colorHex = "#FFC107",
+            title = "Section 3: System Design & Databases",
+            description = "Describe normalization, index trade-offs, and scaling parameters in technical rounds.",
+            colorHex = "#D946EF",
             nodes = listOf(
                 CourseNode(
                     id = "s3_n1",
-                    title = "Forming Questions",
+                    title = "SQL Joins & Indexes",
                     nodeType = NodeType.NORMAL,
                     iconName = "help",
                     challenges = listOf(
                         Challenge(
                             id = "s3_n1_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "Choose the correct question to ask someone's name:",
-                            options = listOf("How are you?", "What is your name?", "Where are you?", "Who is she?"),
-                            correctAnswer = "What is your name?"
+                            question = "Which SQL Join returns all records from the left table and matching records from the right table?",
+                            options = listOf("INNER JOIN", "RIGHT JOIN", "LEFT JOIN", "FULL JOIN"),
+                            correctAnswer = "LEFT JOIN"
                         ),
                         Challenge(
                             id = "s3_n1_c2",
                             type = ChallengeType.SENTENCE_BUILDER,
-                            question = "Build: 'Where is the station?'",
-                            options = listOf("station?", "is", "Where", "the"),
-                            correctAnswer = "Where is the station?"
+                            question = "Build the database trade-off statement:",
+                            options = listOf("An", "index", "improves", "query", "speed", "but", "increases", "write", "latency"),
+                            correctAnswer = "An index improves query speed but increases write latency"
                         )
                     )
                 ),
                 CourseNode(
                     id = "s3_n2",
-                    title = "Interactive Story",
+                    title = "Mock Board Interview",
                     nodeType = NodeType.NORMAL,
                     iconName = "auto_stories",
                     challenges = listOf(
                         Challenge(
                             id = "s3_n2_c1",
                             type = ChallengeType.STORY_MODE,
-                            question = "The Morning Coffee Run",
+                            question = "B.Tech Board Interview Panel",
                             storyLines = listOf(
-                                StoryLine("Barista", "Hello! Welcome to FluentCafe. What can I get for you?", "¡Hola! Bienvenidos a FluentCafe. ¿Qué puedo traerle?"),
-                                StoryLine("You", "I would like a medium coffee, please.", "Me gustaría un café mediano, por favor.", isUserTurn = true, options = listOf("I want to swim", "I would like a medium coffee, please.", "Where is my dog?"), correctAnswer = "I would like a medium coffee, please."),
-                                StoryLine("Barista", "Sure! Would you like milk with that?", "¡Claro! ¿Desea leche con eso?"),
-                                StoryLine("You", "Yes, please, and no sugar.", "Sí, por favor, y sin azúcar.", isUserTurn = true, options = listOf("Yes, please, and no sugar.", "No, I hate milk.", "I am thirty years old."), correctAnswer = "Yes, please, and no sugar."),
-                                StoryLine("Barista", "Perfect. That will be $3.50.", "Perfecto. Serían $3.50.")
+                                StoryLine("Interviewer", "Welcome, candidate! Let's start. Can you explain why we normalize databases?", "Welcome, candidate! Let's start. Can you explain why we normalize databases?"),
+                                StoryLine("You", "Database normalization reduces redundancy and ensures data integrity.", "Database normalization reduces redundancy and ensures data integrity.", isUserTurn = true, options = listOf("Normalization makes tables look cool.", "Database normalization reduces redundancy and ensures data integrity.", "I don't know SQL, I only use Excel."), correctAnswer = "Database normalization reduces redundancy and ensures data integrity."),
+                                StoryLine("Interviewer", "Excellent answer. Now, what's the trade-off of having too many indexes?", "Excellent answer. Now, what's the trade-off of having too many indexes?"),
+                                StoryLine("You", "Too many indexes slow down write operations because indexes must be updated.", "Too many indexes slow down write operations because indexes must be updated.", isUserTurn = true, options = listOf("Too many indexes slow down write operations because indexes must be updated.", "Indexes make hard drives catch fire.", "There are no trade-offs; they are always perfect."), correctAnswer = "Too many indexes slow down write operations because indexes must be updated."),
+                                StoryLine("Interviewer", "Spot on! You exhibit strong technical and communicative competence.", "Spot on! You exhibit strong technical and communicative competence.")
                             )
                         )
                     )
@@ -270,44 +270,44 @@ object CourseData {
         ),
         CourseSection(
             index = 3,
-            title = "Section 4: Grammar Secrets",
-            description = "Perfect tenses, articles, pronouns, and verbs.",
-            colorHex = "#8E24AA",
+            title = "Section 4: Behavioral & HR Communication",
+            description = "Draft structured self-introductions, handling conflict or failure with the STAR method.",
+            colorHex = "#3B82F6",
             nodes = listOf(
                 CourseNode(
                     id = "s4_n1",
-                    title = "Present Continuous",
+                    title = "Tell Me About Yourself",
                     nodeType = NodeType.NORMAL,
                     iconName = "trending_flat",
                     challenges = listOf(
                         Challenge(
                             id = "s4_n1_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "Complete the sentence: 'She ______ studying English right now.'",
-                            options = listOf("is", "am", "are", "be"),
-                            correctAnswer = "is"
+                            question = "Which of the following is the best opening structure when asked 'Tell me about yourself'?",
+                            options = listOf("Talk about childhood hobbies and family pets", "Provide a brief personal elevator pitch highlighting coding passions, academic projects, and future B.Tech CS goals", "Recite your entire 10th and 12th standard marksheets from start to finish", "Say you are too nervous to speak"),
+                            correctAnswer = "Provide a brief personal elevator pitch highlighting coding passions, academic projects, and future B.Tech CS goals"
                         ),
                         Challenge(
                             id = "s4_n1_c2",
                             type = ChallengeType.FILL_IN_BLANK,
-                            question = "We are ______ (learn) English online.",
-                            options = listOf("learn", "learning", "learned", "learns"),
-                            correctAnswer = "learning"
+                            question = "In the STAR behavioral interview method, the letter 'R' stands for ______.",
+                            options = listOf("Review", "Recite", "Result", "React"),
+                            correctAnswer = "Result"
                         )
                     )
                 ),
                 CourseNode(
                     id = "s4_n2",
-                    title = "Articles & Pronouns",
+                    title = "STAR Method Scenarios",
                     nodeType = NodeType.NORMAL,
                     iconName = "description",
                     challenges = listOf(
                         Challenge(
                             id = "s4_n2_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "Choose the correct article: 'I saw ______ elephant at the zoo.'",
-                            options = listOf("a", "an", "the", "no article"),
-                            correctAnswer = "an"
+                            question = "How do you explain a mistake you made in a school group coding project?",
+                            options = listOf("Blame other team members or the teacher", "Hide it and hope the interviewer doesn't find out", "Explain the mistake objectively, what you did to fix it, and the engineering lesson you learned", "Claim that you never make any mistakes"),
+                            correctAnswer = "Explain the mistake objectively, what you did to fix it, and the engineering lesson you learned"
                         )
                     )
                 )
@@ -315,44 +315,44 @@ object CourseData {
         ),
         CourseSection(
             index = 4,
-            title = "Section 5: Daily Conversations",
-            description = "Travel, shopping, airport, and restaurant situations.",
-            colorHex = "#0288D1",
+            title = "Section 5: Mock Technical Capstone",
+            description = "Synthesize all technical English, live debugging speech, and interview decorum.",
+            colorHex = "#EF4444",
             nodes = listOf(
                 CourseNode(
                     id = "s5_n1",
-                    title = "In the Restaurant",
+                    title = "Admitting Technical Gaps",
                     nodeType = NodeType.NORMAL,
                     iconName = "restaurant",
                     challenges = listOf(
                         Challenge(
                             id = "s5_n1_c1",
                             type = ChallengeType.MULTIPLE_CHOICE,
-                            question = "What do you ask when you are ready to pay?",
-                            options = listOf("Where is the menu?", "Can we have the check, please?", "I like soup.", "Hello, waiter."),
-                            correctAnswer = "Can we have the check, please?"
+                            question = "If you don't know the answer to a tricky technical question in the interview, what should you say?",
+                            options = listOf("Say nothing and sit in silence", "Pretend you know and make up an incorrect definition", "Honestly admit you don't know the exact answer, but explain your thought process and how you would research it", "Tell the interviewer the question is unfair"),
+                            correctAnswer = "Honestly admit you don't know the exact answer, but explain your thought process and how you would research it"
                         ),
                         Challenge(
                             id = "s5_n1_c2",
                             type = ChallengeType.SPEAK_AI,
-                            question = "Say: 'A table for two, please.'",
+                            question = "Say: 'While I haven't implemented microservices in production yet, I understand they decouple services to improve scalability and fault isolation.'",
                             prompt = "Polite request in a restaurant",
-                            correctAnswer = "a table for two please"
+                            correctAnswer = "while i haven't implemented microservices in production yet i understand they decouple services to improve scalability and fault isolation"
                         )
                     )
                 ),
                 CourseNode(
                     id = "s5_n2",
-                    title = "At the Airport",
+                    title = "Boss: Panel Finale Round",
                     nodeType = NodeType.BOSS,
                     iconName = "flight_takeoff",
                     challenges = listOf(
                         Challenge(
                             id = "s5_n2_c1",
                             type = ChallengeType.SENTENCE_BUILDER,
-                            question = "Assemble: 'Where is my boarding pass?'",
-                            options = listOf("boarding", "is", "Where", "my", "pass?"),
-                            correctAnswer = "Where is my boarding pass?"
+                            question = "Assemble the final mindset key statement:",
+                            options = listOf("Consistent", "practice", "and", "clean", "logic", "are", "the", "keys", "to", "a", "successful", "B.Tech", "interview"),
+                            correctAnswer = "Consistent practice and clean logic are the keys to a successful B.Tech interview"
                         )
                     )
                 )
@@ -360,17 +360,18 @@ object CourseData {
         )
     )
 
-    // Fallback dictionary for Vocabulary Section
+    // Fallback dictionary for Vocabulary Section (B.Tech Computer Science & Interview words)
     val defaultVocabulary = listOf(
-        VocabularyWord("Aesthetic", "Pleasing in appearance; relating to beauty.", "The luxury black theme of FluentX has a high-end aesthetic.", "/iːsˈθet.ɪk/", false),
-        VocabularyWord("Bilingual", "Able to speak two languages fluently.", "Learning English will make you a bilingual professional.", "/baɪˈlɪŋ.ɡwəl/", false),
-        VocabularyWord("Cognizant", "Having knowledge or being aware of something.", "Be cognizant of silent letters in English pronunciation.", "/ˈkɒɡ.nɪ.zənt/", false),
-        VocabularyWord("Eloquent", "Fluent or persuasive in speaking or writing.", "She gave an eloquent presentation in fluent English.", "/ˈel.ə.kwənt/", false),
-        VocabularyWord("Fluency", "The ability to speak or write a language easily and accurately.", "FluentX is designed to bring you to high-level English fluency.", "/ˈfluː.ən.si/", false),
-        VocabularyWord("Grammar", "The whole system and structure of a language.", "Don't fear English grammar; master tenses section by section.", "/ˈɡræm.ər/", false),
-        VocabularyWord("Idiom", "An expression whose meaning is not predictable from its usual words.", "'Bite the bullet' is a famous English idiom.", "/ˈɪd.i.əm/", false),
-        VocabularyWord("Metaphor", "A figure of speech in which a word or phrase is applied to an object.", "He was a lion in the fight' is an example of a metaphor.", "/ˈmet.ə.fɔːr/", false),
-        VocabularyWord("Vocabulary", "The body of words used in a particular language.", "Expanding your vocabulary is the key to deep reading.", "/vəˈkæb.jə.ler.i/", false),
-        VocabularyWord("Zenith", "The time at which something is most powerful or successful.", "Reaching advanced English proficiency is the zenith of this course.", "/ˈzen.ɪθ/", false)
+        VocabularyWord("Abstraction", "Hiding implementation details and exposing only essential functionality.", "Using OOP abstraction makes engineering systems much more maintainable.", "/æbˈstræk.ʃən/", false),
+        VocabularyWord("Algorithm", "A step-by-step mathematical procedure to solve a computational problem.", "We need an efficient sorting algorithm with O(N log N) time complexity.", "/ˈæl.ɡə.rɪ.ðəm/", false),
+        VocabularyWord("Complexity", "The amount of computational resources (time or space) required by an algorithm.", "Analyzing time complexity is standard in every technical board round.", "/kəmˈplek.sə.ti/", false),
+        VocabularyWord("Concurrency", "The simultaneous execution of multiple computing tasks or processes.", "Java and Kotlin offer robust concurrency tools like coroutines.", "/kənˈkʌr.ən.si/", false),
+        VocabularyWord("Idempotent", "An operation that produces the exact same result no matter how many times it is executed.", "HTTP GET and PUT API methods are designed to be idempotent.", "/ˌaɪ.dəmˈpoʊ.tənt/", false),
+        VocabularyWord("Polymorphism", "The ability of a programming interface to present multiple forms under different contexts.", "Method overloading is a classic example of compile-time polymorphism.", "/ˌpɒl.ɪˈmɔː.fɪ.zəm/", false),
+        VocabularyWord("Heuristic", "A practical problem-solving approach that is not guaranteed to be optimal but is sufficient.", "A heuristic search can find a near-optimal solution in fraction of the time.", "/hjuːˈrɪs.tɪk/", false),
+        VocabularyWord("Paradigm", "A distinct conceptual model or architectural pattern of programming.", "Functional programming is a highly expressive paradigm.", "/ˈpær.ə.daɪm/", false),
+        VocabularyWord("Refactoring", "Restructuring existing computer code to improve internal design without changing external behavior.", "Continuous code refactoring prevents technical debt.", "/ˌriːˈfæk.tər.ɪŋ/", false),
+        VocabularyWord("Scalability", "The capacity of a computer system or architecture to handle an increasing volume of work.", "Designing for scalability is the core of modern system design rounds.", "/ˌskeɪ.ləˈbɪl.ə.ti/", false)
     )
 }
+

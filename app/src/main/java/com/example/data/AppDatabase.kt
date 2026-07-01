@@ -15,6 +15,9 @@ interface UserDao {
     @Query("SELECT * FROM user_profile WHERE id = 1 LIMIT 1")
     fun getUserProfile(): Flow<UserProfile?>
 
+    @Query("SELECT * FROM user_profile WHERE id = 1 LIMIT 1")
+    suspend fun getUserProfileDirect(): UserProfile?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUserProfile(profile: UserProfile)
 }
@@ -23,6 +26,9 @@ interface UserDao {
 interface VocabularyDao {
     @Query("SELECT * FROM vocabulary_word ORDER BY word ASC")
     fun getAllVocabulary(): Flow<List<VocabularyWord>>
+
+    @Query("SELECT COUNT(*) FROM vocabulary_word")
+    suspend fun getVocabularyCount(): Int
 
     @Query("SELECT * FROM vocabulary_word WHERE isFavorite = 1 ORDER BY word ASC")
     fun getFavoriteVocabulary(): Flow<List<VocabularyWord>>
